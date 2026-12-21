@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Akshaya M | Java &amp; Python Developer Portfolio</title>
-<meta name="description" content="Akshaya M, a Computer Engineering diploma graduate skilled in Java, Python, MySQL and cloud fundamentals. Explore projects, skills and contact details.">
+<meta name="description" content="Akshaya M, a Computer Engineering diploma graduate currently pursuing B.Tech in Information Technology, skilled in Java, Python, MySQL and cloud fundamentals. Explore projects, skills and contact details.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Akshaya M | Java &amp; Python Developer">
-<meta property="og:description" content="Computer Engineering graduate building reliable software with Java, Python and MySQL.">
+<meta property="og:description" content="Computer Engineering diploma graduate and B.Tech IT student building reliable software with Java, Python and MySQL.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b3202a'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EAM%3C/text%3E%3C/svg%3E">
+<noscript><style>.rv{opacity:1!important;transform:none!important}#pl{display:none}</style></noscript>
 <style>
 :root{--bg:#0b0909;--panel:#141010;--line:rgba(255,255,255,.1);--red:#b3202a;--red2:#e0383f;--wine:#5a0f16;--text:#f4efee;--mute:#a99f9e;--r:18px;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -143,9 +144,158 @@ section{padding:72px 0}
 }
 @media(max-width:560px){.why,.stack{grid-template-columns:1fr}.strip ul{font-size:1.1rem;justify-content:center}.card .ic{margin-bottom:34px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ===== Premium animation layer (added) ===== */
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes pIn{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:none}}
+@keyframes plOut{to{opacity:0;visibility:hidden}}
+@keyframes plPulse{50%{transform:scale(1.12);box-shadow:0 0 36px rgba(224,56,63,.7)}}
+@keyframes orb{to{transform:translate3d(-8%,10%,0) scale(1.15)}}
+@keyframes orb2{to{transform:translate3d(10%,-12%,0) scale(1.1)}}
+@keyframes flt{50%{transform:translateY(-14px)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(224,56,63,.5)}70%,100%{box-shadow:0 0 0 18px rgba(224,56,63,0)}}
+@keyframes glowimg{0%,100%{filter:drop-shadow(0 0 2px rgba(255,255,255,.85)) drop-shadow(0 0 22px rgba(224,56,63,.4))}50%{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 42px rgba(255,60,70,.85))}}
+@keyframes gt{to{background-position:200% 0}}
+@keyframes bsweep{to{background-position:-300% 0}}
+@keyframes pop{from{transform:scale(0)}60%{transform:scale(1.5)}to{transform:scale(1)}}
+/* page loader (pure CSS so it can never get stuck) */
+#pl{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;pointer-events:none;animation:plOut .6s .85s forwards}
+#pl .logo{width:56px;height:56px;border-radius:14px;font-size:1.1rem;animation:plPulse 1s ease-in-out infinite}
+/* scroll progress */
+#prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;background:linear-gradient(90deg,var(--wine),var(--red2));transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px var(--red2);pointer-events:none}
+/* ambient background */
+#fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:72px 72px}
+#fx i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(179,32,42,.28),transparent 65%);will-change:transform}
+#fx .o1{width:60vmax;height:60vmax;left:-20vmax;top:10vh;animation:orb 22s ease-in-out infinite alternate}
+#fx .o2{width:46vmax;height:46vmax;right:-14vmax;bottom:-10vmax;animation:orb2 26s ease-in-out infinite alternate}
+#fx canvas{position:absolute;inset:0;width:100%;height:100%}
+#cg{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(224,56,63,.16),transparent 65%);pointer-events:none;z-index:1;opacity:0;transition:opacity .4s;will-change:transform}
+#cg.on{opacity:1}
+/* hero */
+.hero::before{content:"";position:absolute;width:60vmax;height:60vmax;right:-14%;top:-18%;background:radial-gradient(circle,rgba(224,56,63,.26),transparent 60%);z-index:-1;animation:orb 16s ease-in-out infinite alternate;pointer-events:none}
+.tag,.copy h1,.copy .role,.copy p,.cta{animation:rise .9s var(--ease) both}
+.tag{animation-delay:.7s}.copy h1{animation-delay:.8s}.copy .role{animation-delay:.92s}.copy p{animation-delay:1.02s}.cta{animation-delay:1.14s}
+.portrait{animation:pIn 1.3s .8s var(--ease) both}
+.portrait img{transform:translate3d(0,var(--py,0px),0);animation:glowimg 4.5s ease-in-out infinite}
+.role{font-size:clamp(1.05rem,2vw,1.35rem);font-weight:600;color:#fff;margin:-8px 0 16px!important;min-height:1.6em}
+#typed{background:linear-gradient(90deg,#ff7b82,var(--red2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cur{display:inline-block;width:2px;height:1.05em;margin-left:3px;vertical-align:-.15em;background:var(--red2);box-shadow:0 0 8px var(--red2);animation:blink .9s steps(1) infinite}
+.fl{position:absolute;z-index:2;padding:7px 13px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(20,10,10,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:600 .8rem ui-monospace,Consolas,monospace;color:#ffb3b6;box-shadow:0 0 18px rgba(224,56,63,.3);animation:flt 6s ease-in-out infinite;pointer-events:none}
+.f1{top:12%;left:-2%}.f2{top:42%;right:-3%;animation-delay:-2s}.f3{bottom:26%;left:0;animation-delay:-4s}
+.fl.c{padding:0;width:16px;height:16px;border-radius:50%;background:var(--red2);border:0;box-shadow:0 0 24px 6px rgba(224,56,63,.6)}
+.f4{top:6%;right:12%;animation-duration:7s}.f5{bottom:40%;right:6%;width:10px;height:10px;animation-delay:-3s}
+/* headings */
+h2 b{background:linear-gradient(90deg,#fff,#ff6b72,var(--red),#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gt 7s linear infinite}
+/* navigation */
+.bar{backdrop-filter:blur(8px) saturate(1.3);-webkit-backdrop-filter:blur(8px) saturate(1.3)}
+nav.s .bar{backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 10px 34px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.04)}
+.links a{transition:color .3s,text-shadow .3s}
+.links a:hover,.links a.on{color:#fff}
+.links a.on{text-shadow:0 0 14px rgba(224,56,63,.8)}
+.links a.on::after{box-shadow:0 0 8px var(--red2)}
+/* reveal variants & staggers */
+.rv[data-a=l]{transform:translateX(-34px)}.rv[data-a=r]{transform:translateX(34px)}.rv[data-a=s]{transform:scale(.92)}
+.rv[data-a].in{opacity:1;transform:none}
+.cards>.rv:nth-child(2){--d:.08s}.cards>.rv:nth-child(3){--d:.16s}.cards>.rv:nth-child(4){--d:.24s}.cards>.rv:nth-child(5){--d:.32s}.cards>.rv:nth-child(6){--d:.4s}
+.pts>.rv:nth-child(2){--d:.1s}.pts>.rv:nth-child(3){--d:.2s}
+.steps li.in::before{animation:pop .6s .2s both}
+/* after reveal, hover must be instant and undelayed */
+.card.rv.in.done,.pc.rv.in.done{transition:transform .4s var(--ease),border-color .4s,box-shadow .4s;transition-delay:0s}
+.card.rv.in.done:hover,.pc.rv.in.done:hover{transform:translateY(-6px)}
+/* card glow border + spotlight */
+.pc{position:relative}
+.card::before,.pc::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .4s;background:linear-gradient(120deg,transparent 30%,var(--red2),transparent 70%) 0 0/300% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.card:hover::before,.pc:hover::before{opacity:1;animation:bsweep 3s linear infinite}
+.card::after,.pc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(224,56,63,.2),transparent 60%)}
+.card:hover::after,.pc:hover::after{opacity:1}
+.win{transition:transform .7s var(--ease)}.pc:hover .win{transform:scale(1.05)}
+.card .ic{transition:transform .4s var(--ease),box-shadow .4s}.card:hover .ic{transform:scale(1.1) rotate(-6deg);box-shadow:0 0 22px rgba(224,56,63,.5)}
+/* buttons */
+.btn{position:relative}
+.btn.w::after{content:"→";display:inline-block;max-width:0;margin-left:-8px;opacity:0;overflow:hidden;transition:max-width .3s var(--ease),margin .3s,opacity .3s}
+.btn.w:hover::after{max-width:22px;margin-left:0;opacity:1}
+.btn.o:hover{box-shadow:0 0 24px rgba(224,56,63,.4);border-color:var(--red2)}
+.btn .ar{display:inline-block;transition:transform .3s var(--ease)}.btn:hover .ar{transform:translateY(3px)}
+.btn.w:active,.btn.o:active{transform:scale(.95)}
+.clinks a:active,.top:active{transform:scale(.96)}
+/* contact, footer */
+.contact .btn.w{animation:ring 3s ease-out infinite}
+.clinks a:hover{box-shadow:0 0 28px rgba(224,56,63,.3)}
+footer nav a{background:linear-gradient(var(--red2),var(--red2)) 0 100%/0 1px no-repeat;transition:color .3s,background-size .35s var(--ease);padding-bottom:2px}
+footer nav a:hover{color:#fff;background-size:100% 1px}
+.top{display:inline-block;transition:background .3s,transform .3s var(--ease),box-shadow .3s}.top:hover{transform:translateY(-3px);box-shadow:0 0 20px rgba(224,56,63,.45)}
+/* mobile menu: smooth open/close (replaces display toggle) */
+@media(max-width:820px){
+.links{display:flex;opacity:0;visibility:hidden;transform:translateY(-10px) scale(.98);transform-origin:top;transition:opacity .3s,transform .3s var(--ease),visibility 0s .3s}
+.links.open{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s var(--ease),visibility 0s}
+.rv[data-a=l],.rv[data-a=r]{transform:translateY(22px)}
+.portrait img{animation:none}.fl{display:none}.fl.c{display:block}#fx .o2,#cg{display:none}
+.hero::before{animation:none}
+}
+@media(prefers-reduced-motion:reduce){#pl{display:none!important}#typed{background:none;color:var(--red2)}h2 b{background-position:0 0}}
+
+/* ===== Responsive fixes ===== */
+img{height:auto}
+.hero{position:relative}
+.tl .ph img{height:auto;max-height:100%;object-fit:contain}
+
+/* tablets and below */
+@media(max-width:960px){
+.copy h1{font-size:clamp(2.1rem,7.2vw,3.3rem)}
+.copy p{max-width:56ch}
+.clinks a{overflow-wrap:anywhere}
+}
+@media(min-width:561px) and (max-width:960px){
+.proj{grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.clinks{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin-inline:auto}
+.clinks a:first-child{grid-column:1/-1}
+}
+@media(min-width:700px) and (max-width:960px){
+.tl{grid-template-columns:.8fr 1.2fr;gap:36px}
+.impact{grid-template-columns:1fr 1fr;gap:32px}
+}
+/* phones */
+@media(max-width:560px){
+section{padding:56px 0}
+.head{margin-bottom:28px}
+.strip{padding:22px 0}
+.strip ul{justify-content:center;gap:12px 20px;font-size:1rem}
+.card .ic{margin-bottom:26px}
+.btn{min-height:46px}
+.cta .btn{flex:1 1 auto;justify-content:center}
+.burger{width:44px;height:44px}
+.brand{min-height:44px}
+.clinks{display:grid;grid-template-columns:1fr;gap:10px;margin:28px 0 22px}
+.clinks a{padding:14px 18px;overflow-wrap:anywhere}
+.pb{padding:20px}
+.steps li{padding-left:24px}
+footer .wrap{flex-direction:column;align-items:flex-start;gap:10px}
+footer nav a{padding:10px 0}
+.top{padding:12px 18px}
+}
+@media(max-width:380px){
+.wrap{width:90%}
+.copy h1{font-size:2rem}
+.tag{font-size:.78rem}
+h2{font-size:1.65rem}
+.contact h2{font-size:1.9rem}
+}
+
+@media(max-width:960px){.strip ul{justify-content:center;gap:14px 28px}}
+@media(min-width:561px) and (max-width:960px){.clinks a:last-child{grid-column:1/-1}}
+@media(max-width:560px){.pv{aspect-ratio:auto}.win{height:auto;min-height:140px}}
+@media(max-width:380px){.strip ul{gap:12px 16px;font-size:.95rem}}
+
+.steps .meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.steps .chip{display:inline-block;padding:2px 11px;border:1px solid rgba(224,56,63,.7);border-radius:99px;background:rgba(224,56,63,.14);font-size:.78rem;font-weight:600;color:#ffd6d8;line-height:1.6}
 </style>
 </head>
 <body>
+<div id="pl" aria-hidden="true"><span class="logo">AM</span></div>
+<div id="prog" aria-hidden="true"></div>
+<div id="fx" aria-hidden="true"><i class="o1"></i><i class="o2"></i><canvas id="pt"></canvas></div>
+<div id="cg" aria-hidden="true"></div>
 <nav id="nav" aria-label="Main">
  <div class="bar">
   <a class="brand" href="#top" aria-label="Akshaya M home"><span class="logo">AM</span>Akshaya M</a>
@@ -162,16 +312,18 @@ section{padding:72px 0}
  <div class="grid" aria-hidden="true"></div>
  <div class="wrap">
   <div class="copy">
-   <span class="tag">Computer Engineering Diploma · Open to fresher roles</span>
+   <span class="tag">Pursuing B.Tech IT · Open to fresher roles</span>
    <h1>Building <b>reliable software</b> with <b>Java</b> and <b>Python</b></h1>
-   <p>I’m a Computer Engineering diploma graduate who enjoys turning ideas into working applications. I build with Java, Python and MySQL, and I’m learning how cloud services bring them together.</p>
+   <p class="role" aria-live="off">I’m an <span id="typed">Aspiring AI Engineer</span><i class="cur" aria-hidden="true"></i></p>
+   <p>I’m a Computer Engineering diploma graduate, currently pursuing a B.Tech in Information Technology, who enjoys turning ideas into working applications. I build with Java, Python and MySQL, and I’m learning how cloud services bring them together.</p>
    <div class="cta">
     <a class="btn w" href="#contact">Let’s Talk</a>
-    <a class="btn o" href="assets/Akshaya_Resume.pdf" download>Download Resume ↓</a>
+    <a class="btn o" href="assets/Akshaya_Resume.pdf" download>Download Resume <span class="ar" aria-hidden="true">↓</span></a>
    </div>
   </div>
   <div class="portrait">
-   <img src="assets/akshaya-cutout.png" width="642" height="741" alt="Portrait of Akshaya M" fetchpriority="high">
+   <img src="assets/akshaya-cutout.png" width="896" height="1094" alt="Portrait of Akshaya M" fetchpriority="high">
+   <span class="fl f1" aria-hidden="true">&lt;/&gt;</span><span class="fl f2" aria-hidden="true">{ }</span><span class="fl f3" aria-hidden="true">SQL</span><span class="fl c f4" aria-hidden="true"></span><span class="fl c f5" aria-hidden="true"></span>
   </div>
  </div>
 </header>
@@ -184,7 +336,7 @@ section{padding:72px 0}
  <div class="wrap">
   <div class="head c rv"><h2>Why work with <b>me</b></h2><p class="lead">A solid foundation, hands-on practice and a habit of learning in public.</p></div>
   <div class="cards why">
-   <article class="card rv" style="--d:0s"><div class="ic">⌘</div><h3>Technical foundation</h3><p>Core and advanced Java, OOP, exception handling and SQL design, learned through a diploma and focused training.</p></article>
+   <article class="card rv" style="--d:0s"><div class="ic">⌘</div><h3>Technical foundation</h3><p>Core and advanced Java, OOP, exception handling and SQL design, learned through a diploma, an ongoing B.Tech and focused training.</p></article>
    <article class="card rv" style="--d:.08s"><div class="ic">✦</div><h3>Project-based learning</h3><p>I learn by building: a Python voice-control app and collaborative Java, MySQL and cloud mini-projects.</p></article>
    <article class="card rv" style="--d:.16s"><div class="ic">◎</div><h3>Problem-solving mindset</h3><p>I break a problem into small steps, test each one and keep the solution simple and maintainable.</p></article>
    <article class="card rv" style="--d:.24s"><div class="ic">↻</div><h3>Continuous learning</h3><p>Quick to pick up new tools. Currently exploring cloud models, deployment practices and database integration.</p></article>
@@ -196,16 +348,17 @@ section{padding:72px 0}
  <div class="wrap">
   <div class="head rv"><h2>Education &amp; <b>training</b></h2></div>
   <div class="tl">
-  <div class="ph rv">
+  <div class="ph rv" data-a="l">
 <img src="assets/akshaya-cutout1.png"
-     width="642" height="660"
+     width="736" height="849"
      alt="Akshaya M"
      loading="eager">
 </div>
 
 <ol class="steps">
-    <li class="rv"><time>August 2025 · 3-month programme</time><h3>Java, Cloud Computing &amp; MySQL Training</h3><div class="org">Binary Brains Institute</div><p>Project-based training in Java (OOP, exception handling, application development), MySQL database design and queries, and cloud models (IaaS, PaaS, SaaS) with deployment practices.</p></li>
-    <li class="rv" style="--d:.1s"><time>June 2023 – April 2026</time><h3>Diploma in Computer Engineering</h3><div class="org">Murugappa Polytechnic College, Chennai</div><p>Computer science fundamentals and programming, with a focus on software and database development.</p></li>
+    <li class="rv" data-a="r"><time>In progress</time><h3>B.Tech – Information Technology (IT)</h3><div class="org">St. Peter’s Institute of Higher Education and Research, Chennai</div><div class="meta"><span class="chip">Currently Pursuing</span></div><p>Ongoing undergraduate degree in Information Technology, building on my computer engineering diploma.</p></li>
+    <li class="rv" data-a="r" style="--d:.1s"><time>June 2023 – April 2026</time><h3>Diploma – Computer Engineering</h3><div class="org">Murugappa Polytechnic College, Chennai</div><div class="meta"><span class="chip">Completed · April 2026</span><span class="chip">Percentage: 89.25%</span></div><p>Computer science fundamentals and programming, with a focus on software and database development.</p></li>
+    <li class="rv" data-a="r" style="--d:.2s"><time>August 2025 · 3-month programme</time><h3>Java, Cloud Computing &amp; MySQL Training</h3><div class="org">Binary Brains Institute</div><p>Project-based training in Java (OOP, exception handling, application development), MySQL database design and queries, and cloud models (IaaS, PaaS, SaaS) with deployment practices.</p></li>
    </ol>
   </div>
  </div>
@@ -242,23 +395,23 @@ section{padding:72px 0}
  <div class="wrap">
   <div class="head rv"><h2>Technical <b>stack</b></h2><p class="lead">The tools I work with today.</p></div>
   <div class="cards stack">
-   <div class="card rv"><h3>Programming languages</h3><div class="chips"><span>Java</span><span>Python</span></div></div>
-   <div class="card rv" style="--d:.08s"><h3>Databases</h3><div class="chips"><span>MySQL</span><span>SQL queries</span><span>Database design</span></div></div>
-   <div class="card rv" style="--d:.16s"><h3>Development tools</h3><div class="chips"><span>Visual Studio Code</span><span>Tkinter</span><span>GitHub</span></div></div>
-   <div class="card rv"><h3>Core concepts</h3><div class="chips"><span>OOP</span><span>Exception handling</span><span>Application development</span></div></div>
-   <div class="card rv" style="--d:.08s"><h3>Cloud computing</h3><div class="chips"><span>IaaS</span><span>PaaS</span><span>SaaS</span><span>Deployment basics</span></div></div>
-   <div class="card rv" style="--d:.16s"><h3>Integration</h3><div class="chips"><span>Java + MySQL</span><span>Backend integration</span></div></div>
+   <div class="card rv" data-a="s"><h3>Programming languages</h3><div class="chips"><span>Java</span><span>Python</span></div></div>
+   <div class="card rv" data-a="s" style="--d:.08s"><h3>Databases</h3><div class="chips"><span>MySQL</span><span>SQL queries</span><span>Database design</span></div></div>
+   <div class="card rv" data-a="s" style="--d:.16s"><h3>Development tools</h3><div class="chips"><span>Visual Studio Code</span><span>Tkinter</span><span>GitHub</span></div></div>
+   <div class="card rv" data-a="s"><h3>Core concepts</h3><div class="chips"><span>OOP</span><span>Exception handling</span><span>Application development</span></div></div>
+   <div class="card rv" data-a="s" style="--d:.08s"><h3>Cloud computing</h3><div class="chips"><span>IaaS</span><span>PaaS</span><span>SaaS</span><span>Deployment basics</span></div></div>
+   <div class="card rv" data-a="s" style="--d:.16s"><h3>Integration</h3><div class="chips"><span>Java + MySQL</span><span>Backend integration</span></div></div>
   </div>
  </div>
 </section>
 
 <section id="impact">
  <div class="wrap impact">
-  <p class="q rv">I like software that <b>makes everyday tasks easier</b>, and I want to keep learning inside a team that ships it.</p>
+  <p class="q rv" data-a="l">I like software that <b>makes everyday tasks easier</b>, and I want to keep learning inside a team that ships it.</p>
   <div class="pts">
-   <div class="rv"><h3>My approach</h3><p>Start simple, make it work, then make it efficient and scalable.</p></div>
-   <div class="rv" style="--d:.08s"><h3>What I enjoy solving</h3><p>Accessibility and usability problems, and connecting an application cleanly to its data.</p></div>
-   <div class="rv" style="--d:.16s"><h3>Where I’m heading</h3><p>A full-stack developer role where I can grow in Java, databases and cloud-based applications.</p></div>
+   <div class="rv" data-a="r"><h3>My approach</h3><p>Start simple, make it work, then make it efficient and scalable.</p></div>
+   <div class="rv" data-a="r" style="--d:.08s"><h3>What I enjoy solving</h3><p>Accessibility and usability problems, and connecting an application cleanly to its data.</p></div>
+   <div class="rv" data-a="r" style="--d:.16s"><h3>Where I’m heading</h3><p>A full-stack developer role where I can grow in Java, databases and cloud-based applications.</p></div>
   </div>
  </div>
 </section>
@@ -267,7 +420,7 @@ section{padding:72px 0}
  <div class="wrap">
   <h2 class="rv">Let’s build <b>something together</b></h2>
   <p class="lead rv" style="margin:auto">I’m looking for my first software role. Send me a message and I’ll get back to you.</p>
-  <div class="clinks rv">
+  <div class="clinks rv" data-a="s">
    <a href="mailto:makshaya.official@gmail.com"><small>Email</small>makshaya.official@gmail.com</a>
    <a href="https://www.linkedin.com/in/akshaya-m-2ba1322a5" target="_blank" rel="noopener"><small>LinkedIn</small>akshaya-m</a>
    <a href="https://github.com/akshxyz-official/Sound-Based-Laptop-Controlling-System" target="_blank" rel="noopener"><small>GitHub</small>akshxyz-officia</a>
@@ -279,7 +432,7 @@ section{padding:72px 0}
 </main>
 
 <footer>
- <div class="wrap">
+ <div class="wrap rv">
   <div><strong style="color:#fff">Akshaya M</strong> · Java &amp; Python Developer<br>© <span id="yr"></span> Akshaya M. All rights reserved.</div>
   <nav aria-label="Footer"><a href="https://www.linkedin.com/in/akshaya-m-2ba1322a5" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/akshxyz-official/Sound-Based-Laptop-Controlling-System" target="_blank" rel="noopener">GitHub</a><a href="mailto:makshaya.official@gmail.com">Email</a></nav>
   <a class="top" href="#top">Back to top ↑</a>
@@ -300,6 +453,86 @@ section{padding:72px 0}
  }else rv.forEach(function(el){el.classList.add('in')});
  var secs=[].slice.call(document.querySelectorAll('main section[id]')),ls=[].slice.call(links.querySelectorAll('a'));
  addEventListener('scroll',function(){var y=scrollY+140,cur='';secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});ls.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})},{passive:true});
+})();
+</script>
+<script>
+/* Premium animation layer (added). Reveal, nav, menu and year logic stay in the original script above. */
+(function(){
+ var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,
+     fine=matchMedia('(hover:hover) and (pointer:fine)').matches,
+     wide=innerWidth>820,
+     $=function(s){return document.querySelector(s)},
+     raf=window.requestAnimationFrame;
+
+ /* typing animation */
+ var el=$('#typed');
+ if(el){
+  var w=['Aspiring AI Engineer','Software Developer','Java Developer','Python Developer'],i=0,c=w[0].length,del=false;
+  if(rm){setInterval(function(){i=(i+1)%w.length;el.textContent=w[i]},2800)}
+  else{(function tick(){
+   var s=w[i],d=del?35:75;c+=del?-1:1;el.textContent=s.slice(0,c);
+   if(!del&&c===s.length){del=true;d=1700}else if(del&&c===0){del=false;i=(i+1)%w.length;d=350}
+   setTimeout(tick,d)})();}
+ }
+
+ /* scroll progress + hero parallax (one rAF-throttled handler) */
+ var prog=$('#prog'),img=$('.portrait img'),tick=false;
+ function onScroll(){
+  if(tick)return;tick=true;
+  raf(function(){
+   var h=document.documentElement.scrollHeight-innerHeight,y=scrollY;
+   if(prog)prog.style.transform='scaleX('+(h>0?Math.min(y/h,1):0)+')';
+   if(img&&wide&&fine&&!rm&&y<innerHeight*1.2)img.style.setProperty('--py',(y*.07)+'px');
+   tick=false;
+  });
+ }
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+ /* after a card has revealed, enable instant hover (see CSS .done) */
+ document.addEventListener('transitionend',function(e){
+  if(e.propertyName==='transform'&&e.target.classList&&e.target.classList.contains('in'))e.target.classList.add('done');
+ });
+
+ if(rm)return;
+
+ /* desktop pointer effects: spotlight, cursor glow, magnetic buttons */
+ if(fine){
+  document.addEventListener('mousemove',function(e){
+   var t=e.target.closest&&e.target.closest('.pc,.card');
+   if(t){var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')}
+  },{passive:true});
+  var cg=$('#cg');
+  if(cg&&wide){
+   var tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty,run=false;
+   function loop(){x+=(tx-x)*.12;y+=(ty-y)*.12;cg.style.transform='translate3d('+x+'px,'+y+'px,0)';
+    if(Math.abs(tx-x)>.5||Math.abs(ty-y)>.5)raf(loop);else run=false}
+   addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;cg.classList.add('on');if(!run){run=true;raf(loop)}},{passive:true});
+   document.addEventListener('mouseleave',function(){cg.classList.remove('on')});
+  }
+  document.querySelectorAll('.cta .btn,.contact .btn,.bar>.btn').forEach(function(b){
+   b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();
+    b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'});
+   b.addEventListener('mouseleave',function(){b.style.transform=''});
+  });
+ }
+
+ /* floating red particles (desktop only, paused when tab hidden) */
+ var cv=$('#pt');
+ if(cv&&wide){
+  var ctx=cv.getContext('2d'),W,H,P=[],N=36,on=true;
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+  size();addEventListener('resize',size);
+  for(var k=0;k<N;k++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.6,v:Math.random()*.25+.08,d:Math.random()*.4-.2,a:Math.random()*.5+.2});
+  function draw(){
+   if(!on)return;ctx.clearRect(0,0,W,H);
+   for(var j=0;j<N;j++){var p=P[j];p.y-=p.v;p.x+=p.d*.3;
+    if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
+    ctx.beginPath();ctx.fillStyle='rgba(224,56,63,'+p.a+')';ctx.shadowColor='#e0383f';ctx.shadowBlur=8;ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill()}
+   raf(draw);
+  }
+  document.addEventListener('visibilitychange',function(){on=!document.hidden;if(on)raf(draw)});
+  draw();
+ }
 })();
 </script>
 </body>
